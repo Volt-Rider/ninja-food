@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ninja Food — Mon FlexDrawer AF500EU blanc</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Police Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icônes Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF9F6',
+                        surface: '#F4F2EE',
+                        borderSubtle: '#E6E2DA',
+                        ink: '#2A2926',
+                        muted: '#736F66',
+                        copper: '#C2843C',
+                        copperLight: '#FBF3E7',
+                        copperDark: '#9A6325',
+                    },
+                    boxShadow: {
+                        soft: '0 4px 20px -2px rgba(42, 41, 38, 0.05)',
+                        card: '0 2px 12px -2px rgba(42, 41, 38, 0.04)',
+                        nav: '0 -4px 24px -4px rgba(42, 41, 38, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #2A2926;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .tab-panel {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-cream text-ink font-sans antialiased">
+
+    <!-- EN-TÊTE FIXE -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-borderSubtle">
+        <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-copperLight border border-copper/20 flex items-center justify-center shadow-sm">
+                    <i data-lucide="flame" class="w-5 h-5 text-copper"></i>
+                </div>
+                <div>
+                    <h1 class="text-base font-extrabold tracking-tight leading-none text-ink">Ninja Food</h1>
+                    <p class="text-[11px] font-medium text-muted mt-0.5">Mon FlexDrawer AF500EU blanc</p>
+                </div>
+            </div>
+
+            <!-- Navigation haute (Desktop) -->
+            <nav class="hidden md:flex items-center gap-1 bg-surface p-1 rounded-2xl border border-borderSubtle">
+                <button onclick="switchTab('recipes')" data-tab="recipes" class="nav-btn-desktop px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-copperDark shadow-sm transition">
+                    Accueil / Recettes
+                </button>
+                <button onclick="switchTab('foods')" data-tab="foods" class="nav-btn-desktop px-3.5 py-1.5 rounded-xl text-xs font-medium text-muted hover:text-ink transition">
+                    Aliments
+                </button>
+                <button onclick="switchTab('modes')" data-tab="modes" class="nav-btn-desktop px-3.5 py-1.5 rounded-xl text-xs font-medium text-muted hover:text-ink transition">
+                    Modes
+                </button>
+                <button onclick="switchTab('tools')" data-tab="tools" class="nav-btn-desktop px-3.5 py-1.5 rounded-xl text-xs font-medium text-muted hover:text-ink transition">
+                    Outils
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- TOAST DISCRET (remplace alert) -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 transition-all whitespace-nowrap">
+        <i data-lucide="bell" class="w-4 h-4 text-copper"></i>
+        <span id="toastMsg">Notification</span>
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 pt-5 pb-28 md:pb-12">
+
+        <!-- =========================================
+             ONGLET 1 : ACCUEIL / RECETTES
+        ========================================== -->
+        <section id="tab-recipes" class="tab-panel space-y-6">
+
+            <!-- Vignette d'accueil avec illustration SVG fidèle de l'AF500EUWH blanc -->
+            <div class="bg-white border border-borderSubtle rounded-3xl p-4 sm:p-5 shadow-card flex items-center gap-4 sm:gap-5">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 bg-cream rounded-2xl border border-borderSubtle flex items-center justify-center p-2">
+                    <svg viewBox="0 0 180 150" class="w-full h-full drop-shadow-sm" aria-label="Illustration Ninja Foodi FlexDrawer AF500EUWH blanc">
+                        <defs>
+                            <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#F7F5F0"/>
+                                <stop offset="50%" stop-color="#FFFFFF"/>
+                                <stop offset="100%" stop-color="#EAE6DE"/>
+                            </linearGradient>
+                            <linearGradient id="champagne" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#E5D8C5"/>
+                                <stop offset="50%" stop-color="#C9B293"/>
+                                <stop offset="100%" stop-color="#A88E6C"/>
+                            </linearGradient>
+                            <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#2D2C2A"/>
+                                <stop offset="100%" stop-color="#191817"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Ombre portée au sol -->
+                        <ellipse cx="90" cy="136" rx="68" ry="6" fill="#E6E2DA" opacity="0.8"/>
+                        <!-- Pieds -->
+                        <rect x="34" y="128" width="16" height="6" rx="3" fill="#2A2926"/>
+                        <rect x="130" y="128" width="16" height="6" rx="3" fill="#2A2926"/>
+                        <!-- Corps supérieur blanc -->
+                        <path d="M24 38 C24 22, 34 16, 48 16 L132 16 C146 16, 156 22, 156 38 L156 84 L24 84 Z" fill="url(#bodyGrad)" stroke="#DDD8CE" stroke-width="1.5"/>
+                        <!-- Capot supérieur liseré champagne -->
+                        <path d="M30 22 C34 16, 42 14, 52 14 L128 14 C138 14, 146 16, 150 22 L144 26 L36 26 Z" fill="url(#champagne)" opacity="0.85"/>
+                        <!-- Bandeau de commande noir digital -->
+                        <rect x="34" y="34" width="112" height="44" rx="10" fill="url(#panelGrad)"/>
+                        <!-- Petits indicateurs & affichage digital 200°C / 200°C -->
+                        <circle cx="48" cy="48" r="3" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.7"/>
+                        <text x="64" y="50" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9" font-weight="700" letter-spacing="0.5">200°</text>
+                        <text x="97" y="50" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9" font-weight="700" letter-spacing="0.5">200°</text>
+                        <circle cx="132" cy="48" r="3" fill="none" stroke="#C2843C" stroke-width="1.2"/>
+                        <!-- Molette centrale -->
+                        <circle cx="90" cy="63" r="8" fill="#3D3B38" stroke="#6E6A63" stroke-width="1.2"/>
+                        <circle cx="90" cy="63" r="5" fill="url(#champagne)"/>
+                        <!-- Micro traits des modes -->
+                        <rect x="52" y="60" width="18" height="1.5" rx="0.75" fill="#9A958C"/>
+                        <rect x="52" y="65" width="14" height="1.5" rx="0.75" fill="#C2843C"/>
+                        <rect x="110" y="60" width="18" height="1.5" rx="0.75" fill="#9A958C"/>
+                        <rect x="110" y="65" width="14" height="1.5" rx="0.75" fill="#9A958C"/>
+                        <!-- Tiroir inférieur 10,4L blanc -->
+                        <path d="M22 86 L158 86 L154 122 C153 128, 148 131, 140 131 L40 131 C32 131, 27 128, 26 122 Z" fill="url(#bodyGrad)" stroke="#DDD8CE" stroke-width="1.5"/>
+                        <!-- Ligne subtile du séparateur -->
+                        <line x1="23" y1="88" x2="157" y2="88" stroke="#C9B293" stroke-width="1.5" opacity="0.6"/>
+                        <!-- Poignée champagne / inox -->
+                        <rect x="44" y="96" width="92" height="10" rx="5" fill="url(#champagne)" stroke="#9A8162" stroke-width="0.8"/>
+                        <rect x="50" y="99" width="80" height="2" rx="1" fill="#FFFFFF" opacity="0.5"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-copperLight text-copperDark text-[10px] font-bold uppercase tracking-wider mb-1.5">AF500EUWH • 10,4 L</span>
+                    <h2 class="text-base sm:text-lg font-extrabold text-ink leading-tight">Bienvenue dans votre cuisine Ninja Food</h2>
+                    <p class="text-xs text-muted mt-1 leading-relaxed">
+                        Votre guide lumineux et pratique pour maîtriser facilement votre FlexDrawer blanc au quotidien.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Section : Mes Premiers Pas (Rassurant & Pragmatique) -->
+            <div class="bg-white border border-borderSubtle rounded-3xl p-4 sm:p-5 shadow-card">
+                <button onclick="toggleFirstSteps()" class="w-full flex items-center justify-between text-left gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-copperLight flex items-center justify-center shrink-0">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-copperDark"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-sm font-extrabold text-ink">Mes premiers pas & conseils de la semaine</h2>
+                            <p class="text-xs text-muted mt-0.5">4 astuces simples pour réussir vos cuissons sans stress</p>
+                        </div>
+                    </div>
+                    <i id="firstStepsChevron" data-lucide="chevron-down" class="w-4 h-4 text-muted transition-transform shrink-0 rotate-180"></i>
+                </button>
+
+                <div id="firstStepsBody" class="grid sm:grid-cols-2 gap-3 mt-4 pt-4 border-t border-borderSubtle">
+                    <div class="bg-cream rounded-2xl p-3.5 border border-borderSubtle/70">
+                        <h3 class="text-xs font-bold text-ink flex items-center gap-1.5 mb-1">
+                            <i data-lucide="flame" class="w-3.5 h-3.5 text-copper"></i> Faut-il préchauffer ?
+                        </h3>
+                        <p class="text-[11px] text-muted leading-relaxed">
+                            <strong>Non, pas besoin</strong> pour la majorité des plats ! L'air fryer monte en température en 2 minutes. Si vous voulez saisir une viande ou des frites surgelées, 2 min à vide suffisent.
+                        </p>
+                    </div>
+                    <div class="bg-cream rounded-2xl p-3.5 border border-borderSubtle/70">
+                        <h3 class="text-xs font-bold text-ink flex items-center gap-1.5 mb-1">
+                            <i data-lucide="scroll-text" class="w-3.5 h-3.5 text-copper"></i> Quel papier cuisson utiliser ?
+                        </h3>
+                        <p class="text-[11px] text-muted leading-relaxed">
+                            Utilisez du <strong>papier cuisson perforé</strong> (ou des moules en silicone). Ne mettez jamais de papier léger à vide : la ventilation le soulèverait vers la résistance.
+                        </p>
+                    </div>
+                    <div class="bg-cream rounded-2xl p-3.5 border border-borderSubtle/70">
+                        <h3 class="text-xs font-bold text-ink flex items-center gap-1.5 mb-1">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-copper"></i> Préserver les plaques
+                        </h3>
+                        <p class="text-[11px] text-muted leading-relaxed">
+                            Pas de couteau ni d'éponge métallique ! Privilégiez les <strong>pinces en silicone</strong> et laissez tremper 10 min à l'eau chaude savonneuse après usage : tout se décolle tout seul.
+                        </p>
+                    </div>
+                    <div class="bg-cream rounded-2xl p-3.5 border border-borderSubtle/70">
+                        <h3 class="text-xs font-bold text-ink flex items-center gap-1.5 mb-1">
+                            <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-copper"></i> Séparateur ou MegaZone ?
+                        </h3>
+                        <p class="text-[11px] text-muted leading-relaxed">
+                            <strong>Avec séparateur</strong> : 2 plats différents qui finissent ensemble (mode SYNC). <strong>Sans séparateur</strong> : un poulet entier, un gratin ou une grande fournée familiale.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- En-tête Recettes + Filtres Favoris / Catégorie -->
+            <div class="space-y-3">
+                <div class="flex items-end justify-between gap-2">
+                    <div>
+                        <h2 class="text-xl font-extrabold tracking-tight text-ink">Recettes du quotidien</h2>
+                        <p class="text-xs text-muted mt-0.5">15 idées faciles testées pour le FlexDrawer AF500EU.</p>
+                    </div>
+                    <button id="btnRecipeFavFilter" onclick="toggleRecipeFavFilter()" class="px-3 py-1.5 rounded-full text-xs font-semibold border border-borderSubtle bg-white text-muted flex items-center gap-1.5 transition shrink-0">
+                        <i data-lucide="heart" class="w-3.5 h-3.5"></i> Favoris
+                    </button>
+                </div>
+
+                <!-- Filtres rapides recettes -->
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="recipeFilters"></div>
+            </div>
+
+            <!-- Grille de recettes -->
+            <div id="recipesList" class="grid sm:grid-cols-2 gap-3.5"></div>
+        </section>
+
+        <!-- =========================================
+             ONGLET 2 : ALIMENTS (40+ fiches)
+        ========================================== -->
+        <section id="tab-foods" class="tab-panel hidden space-y-4">
+            <div class="flex items-end justify-between gap-2">
+                <div>
+                    <h2 class="text-xl font-extrabold tracking-tight text-ink">Guide des aliments</h2>
+                    <p class="text-xs text-muted mt-0.5">Plus de 40 cuissons simples, avec astuce et envoi minuteur.</p>
+                </div>
+                <button id="btnFoodFavFilter" onclick="toggleFoodFavFilter()" class="px-3 py-1.5 rounded-full text-xs font-semibold border border-borderSubtle bg-white text-muted flex items-center gap-1.5 transition shrink-0">
+                    <i data-lucide="heart" class="w-3.5 h-3.5"></i> Favoris
+                </button>
+            </div>
+
+            <!-- Recherche instantanée -->
+            <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="foodSearch" oninput="renderFoods()" placeholder="Rechercher un aliment (ex : brocolis, saumon, frites...)"
+                    class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border border-borderSubtle text-sm font-medium focus:outline-none focus:ring-2 focus:ring-copper/30 focus:border-copper transition shadow-sm">
+            </div>
+
+            <!-- Filtres par catégorie -->
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryFilters"></div>
+
+            <!-- Compteur de résultats -->
+            <p id="foodCount" class="text-[11px] font-semibold text-muted"></p>
+
+            <!-- Liste des aliments -->
+            <div id="foodList" class="grid sm:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- =========================================
+             ONGLET 3 : MODES & MEGAZONE
+        ========================================== -->
+        <section id="tab-modes" class="tab-panel hidden space-y-6">
+            <div>
+                <h2 class="text-xl font-extrabold tracking-tight text-ink">Panneau interactif & 7 modes</h2>
+                <p class="text-xs text-muted mt-0.5">Touchez un mode ou un bouton directement sur le panneau pour afficher son explication.</p>
+            </div>
+
+            <!-- Panneau de commande SVG interactif fidèle à l'AF500EUWH -->
+            <div class="bg-white rounded-3xl border border-borderSubtle p-4 sm:p-5 shadow-card space-y-4">
+                <div class="bg-[#1C1B19] rounded-2xl p-2 sm:p-3 border-2 border-[#C9B293]/50 shadow-inner">
+                    <svg id="interactivePanel" viewBox="0 0 600 220" class="w-full h-auto select-none" aria-label="Panneau de commande interactif Ninja Foodi FlexDrawer AF500EUWH">
+                        <defs>
+                            <linearGradient id="knobGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#E8DEC8"/>
+                                <stop offset="50%" stop-color="#C9B293"/>
+                                <stop offset="100%" stop-color="#8C7352"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Fond interne -->
+                        <rect x="4" y="4" width="592" height="212" rx="16" fill="#232220" stroke="#3D3A36" stroke-width="1.5"/>
+
+                        <!-- Bouton Power (gauche) -->
+                        <g class="cursor-pointer panel-btn" data-key="power" onclick="selectPanelItem('power')">
+                            <circle cx="48" cy="56" r="20" fill="#2E2C29" stroke="#5A554E" stroke-width="1.5"/>
+                            <path d="M48 45 L48 54 M42.5 49 A8 8 0 1 0 53.5 49" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Flèches Temp (gauche) -->
+                        <g class="cursor-pointer panel-btn" data-key="tempTime" onclick="selectPanelItem('tempTime')">
+                            <rect x="86" y="34" width="44" height="44" rx="10" fill="#2E2C29" stroke="#4D4943" stroke-width="1"/>
+                            <path d="M108 43 L114 50 L102 50 Z" fill="#D4CEC4"/>
+                            <path d="M108 69 L114 62 L102 62 Z" fill="#D4CEC4"/>
+                            <text x="108" y="88" text-anchor="middle" fill="#9A958C" font-size="9" font-weight="600" font-family="Inter, sans-serif">TEMP</text>
+                        </g>
+
+                        <!-- Écran digital double zone -->
+                        <g class="cursor-pointer panel-btn" data-key="zones" onclick="selectPanelItem('zones')">
+                            <rect x="148" y="28" width="218" height="54" rx="10" fill="#111110" stroke="#4A4640" stroke-width="1.5"/>
+                            <!-- Zone 1 -->
+                            <text x="202" y="42" text-anchor="middle" fill="#9A958C" font-size="9" font-weight="700" font-family="Inter, sans-serif">ZONE 1</text>
+                            <text id="panelScreenZ1" x="202" y="68" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="800" font-family="Inter, sans-serif">200°C</text>
+                            <!-- Séparateur -->
+                            <line x1="257" y1="36" x2="257" y2="74" stroke="#3D3A36" stroke-width="1.5"/>
+                            <!-- Zone 2 -->
+                            <text x="312" y="42" text-anchor="middle" fill="#9A958C" font-size="9" font-weight="700" font-family="Inter, sans-serif">ZONE 2</text>
+                            <text id="panelScreenZ2" x="312" y="68" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="800" font-family="Inter, sans-serif">15:00</text>
+                        </g>
+
+                        <!-- Flèches Time (droite écran) -->
+                        <g class="cursor-pointer panel-btn" data-key="tempTime" onclick="selectPanelItem('tempTime')">
+                            <rect x="384" y="34" width="44" height="44" rx="10" fill="#2E2C29" stroke="#4D4943" stroke-width="1"/>
+                            <path d="M406 43 L412 50 L400 50 Z" fill="#D4CEC4"/>
+                            <path d="M406 69 L412 62 L400 62 Z" fill="#D4CEC4"/>
+                            <text x="406" y="88" text-anchor="middle" fill="#9A958C" font-size="9" font-weight="600" font-family="Inter, sans-serif">TIME</text>
+                        </g>
+
+                        <!-- Bouton Start / Stop -->
+                        <g class="cursor-pointer panel-btn" data-key="startStop" onclick="selectPanelItem('startStop')">
+                            <rect x="448" y="34" width="118" height="44" rx="12" fill="#2E2C29" stroke="#C2843C" stroke-width="1.8"/>
+                            <text x="507" y="53" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Inter, sans-serif">START</text>
+                            <text x="507" y="67" text-anchor="middle" fill="#C9B293" font-size="10" font-weight="700" font-family="Inter, sans-serif">/ STOP</text>
+                        </g>
+
+                        <!-- Modes gauche -->
+                        <g class="cursor-pointer panel-btn" data-key="maxCrisp" onclick="selectPanelItem('maxCrisp')">
+                            <rect x="40" y="102" width="145" height="22" rx="6" fill="transparent"/>
+                            <circle cx="172" cy="113" r="4" fill="#4D4943" class="mode-dot"/>
+                            <text x="160" y="117" text-anchor="end" fill="#E6E2DA" font-size="11" font-weight="700" font-family="Inter, sans-serif">MAX CRISP</text>
+                        </g>
+                        <g class="cursor-pointer panel-btn" data-key="airFry" onclick="selectPanelItem('airFry')">
+                            <rect x="40" y="126" width="145" height="22" rx="6" fill="transparent"/>
+                            <circle cx="172" cy="137" r="4" fill="#C2843C" class="mode-dot"/>
+                            <text x="160" y="141" text-anchor="end" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">AIR FRY</text>
+                        </g>
+                        <g class="cursor-pointer panel-btn" data-key="roast" onclick="selectPanelItem('roast')">
+                            <rect x="40" y="150" width="145" height="22" rx="6" fill="transparent"/>
+                            <circle cx="172" cy="161" r="4" fill="#4D4943" class="mode-dot"/>
+                            <text x="160" y="165" text-anchor="end" fill="#E6E2DA" font-size="11" font-weight="700" font-family="Inter, sans-serif">ROAST</text>
+                        </g>
+                        <g class="cursor-pointer panel-btn" data-key="bake" onclick="selectPanelItem('bake')">
+                            <rect x="40" y="174" width="145" height="22" rx="6" fill="transparent"/>
+                            <circle cx="172" cy="185" r="4" fill="#4D4943" class="mode-dot"/>
+                            <text x="160" y="189" text-anchor="end" fill="#E6E2DA" font-size="11" font-weight="700" font-family="Inter, sans-serif">BAKE</text>
+                        </g>
+
+                        <!-- Molette centrale -->
+                        <g class="cursor-pointer" onclick="selectPanelItem('airFry')">
+                            <circle cx="257" cy="144" r="36" fill="#1A1918" stroke="#4D4943" stroke-width="2"/>
+                            <circle cx="257" cy="144" r="26" fill="url(#knobGrad)"/>
+                            <circle cx="257" cy="144" r="19" fill="#2A2926" opacity="0.18"/>
+                            <line x1="257" y1="122" x2="257" y2="132" stroke="#2A2926" stroke-width="2.5" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Bouton MegaZone sous la molette -->
+                        <g class="cursor-pointer panel-btn" data-key="megaZone" onclick="selectPanelItem('megaZone')">
+                            <rect x="200" y="186" width="114" height="22" rx="11" fill="#2E2C29" stroke="#6E6A63" stroke-width="1.2"/>
+                            <text x="257" y="201" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800" letter-spacing="0.8" font-family="Inter, sans-serif">MEGAZONE</text>
+                        </g>
+
+                        <!-- Modes droite -->
+                        <g class="cursor-pointer panel-btn" data-key="reheat" onclick="selectPanelItem('reheat')">
+                            <rect x="330" y="114" width="135" height="22" rx="6" fill="transparent"/>
+                            <circle cx="342" cy="125" r="4" fill="#4D4943" class="mode-dot"/>
+                            <text x="354" y="129" text-anchor="start" fill="#E6E2DA" font-size="11" font-weight="700" font-family="Inter, sans-serif">REHEAT</text>
+                        </g>
+                        <g class="cursor-pointer panel-btn" data-key="dehydrate" onclick="selectPanelItem('dehydrate')">
+                            <rect x="330" y="138" width="135" height="22" rx="6" fill="transparent"/>
+                            <circle cx="342" cy="149" r="4" fill="#4D4943" class="mode-dot"/>
+                            <text x="354" y="153" text-anchor="start" fill="#E6E2DA" font-size="11" font-weight="700" font-family="Inter, sans-serif">DEHYDRATE</text>
+                        </g>
+                        <g class="cursor-pointer panel-btn" data-key="prove" onclick="selectPanelItem('prove')">
+                            <rect x="330" y="162" width="135" height="22" rx="6" fill="transparent"/>
+                            <circle cx="342" cy="173" r="4" fill="#4D4943" class="mode-dot"/>
+                            <text x="354" y="177" text-anchor="start" fill="#E6E2DA" font-size="11" font-weight="700" font-family="Inter, sans-serif">PROVE</text>
+                        </g>
+
+                        <!-- Boutons SYNC et MATCH (droite) -->
+                        <g class="cursor-pointer panel-btn" data-key="sync" onclick="selectPanelItem('sync')">
+                            <rect x="468" y="106" width="98" height="36" rx="10" fill="#2E2C29" stroke="#6E6A63" stroke-width="1.3"/>
+                            <text x="517" y="128" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800" letter-spacing="0.6" font-family="Inter, sans-serif">SYNC</text>
+                        </g>
+                        <g class="cursor-pointer panel-btn" data-key="match" onclick="selectPanelItem('match')">
+                            <rect x="468" y="152" width="98" height="36" rx="10" fill="#2E2C29" stroke="#6E6A63" stroke-width="1.3"/>
+                            <text x="517" y="174" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800" letter-spacing="0.6" font-family="Inter, sans-serif">MATCH</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Fiche d'explication dynamique de la zone sélectionnée -->
+                <div id="panelExplanation" class="bg-cream border border-copper/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3.5 transition-all">
+                    <div id="panelExpIcon" class="w-11 h-11 rounded-2xl bg-copperLight border border-copper/20 flex items-center justify-center shrink-0">
+                        <i data-lucide="wind" class="w-5 h-5 text-copperDark"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <h3 id="panelExpTitle" class="text-sm sm:text-base font-extrabold text-ink">Air Fry</h3>
+                            <span id="panelExpTemp" class="px-2 py-0.5 rounded-full bg-copperLight text-copperDark text-[10px] font-bold">200°C</span>
+                            <span id="panelExpFan" class="text-[11px] font-semibold text-muted">Ventilation : Forte</span>
+                        </div>
+                        <p id="panelExpDesc" class="text-xs text-ink/85 leading-relaxed">
+                            Votre mode de tous les jours. Fait circuler l'air très vite pour dorer avec très peu d'huile : frites maison, légumes, poulet, poisson pané, croque-monsieur.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modesList" class="space-y-3"></div>
+
+            <!-- Schéma comparatif MegaZone vs Double Zone -->
+            <div class="pt-2 space-y-4">
+                <div>
+                    <h3 class="text-lg font-extrabold tracking-tight text-ink">MegaZone vs Double Zone</h3>
+                    <p class="text-xs text-muted mt-0.5">Comment profiter des 10,4 L de votre tiroir blanc.</p>
+                </div>
+
+                <div class="bg-surface p-1.5 rounded-2xl border border-borderSubtle grid grid-cols-2 gap-1.5">
+                    <button id="btnModeDouble" onclick="setZonePreview('double')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-ink shadow-sm border border-borderSubtle">
+                        Double Zone (2 × 5,2 L)
+                    </button>
+                    <button id="btnModeMega" onclick="setZonePreview('mega')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-muted hover:text-ink">
+                        MegaZone (10,4 L)
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-borderSubtle p-5 shadow-card">
+                    <div class="bg-cream border border-borderSubtle rounded-2xl p-3 mb-4 flex items-center justify-between">
+                        <div class="text-center w-1/3">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-muted">Zone 1</span>
+                            <span id="previewZ1Temp" class="text-xs sm:text-sm font-bold text-ink">190°C • 20m</span>
+                        </div>
+                        <div class="w-9 h-9 rounded-full bg-white border border-borderSubtle flex items-center justify-center shadow-sm">
+                            <div class="w-3.5 h-3.5 rounded-full bg-copper/20 border-2 border-copper"></div>
+                        </div>
+                        <div class="text-center w-1/3">
+                            <span id="previewZ2Label" class="block text-[10px] font-bold uppercase tracking-wider text-muted">Zone 2</span>
+                            <span id="previewZ2Temp" class="text-xs sm:text-sm font-bold text-ink">200°C • 15m</span>
+                        </div>
+                    </div>
+
+                    <div class="relative h-36 bg-cream border-2 border-borderSubtle rounded-2xl p-2 flex gap-2 shadow-inner">
+                        <div id="drawerZ1" class="flex-1 bg-copperLight border border-copper/30 rounded-xl flex flex-col items-center justify-center p-2 text-center transition-all duration-300">
+                            <i data-lucide="drumstick" class="w-6 h-6 text-copperDark mb-1"></i>
+                            <span class="text-xs font-bold text-ink">Zone 1 (5,2 L)</span>
+                            <span class="text-[11px] text-muted">Saumon ou poulet</span>
+                        </div>
+                        <div id="drawerDivider" class="w-3 bg-surface rounded-full flex items-center justify-center border border-borderSubtle">
+                            <div class="w-0.5 h-14 bg-muted/40 rounded-full"></div>
+                        </div>
+                        <div id="drawerZ2" class="flex-1 bg-white border border-borderSubtle rounded-xl flex flex-col items-center justify-center p-2 text-center transition-all duration-300">
+                            <i data-lucide="carrot" class="w-6 h-6 text-muted mb-1"></i>
+                            <span class="text-xs font-bold text-ink">Zone 2 (5,2 L)</span>
+                            <span class="text-[11px] text-muted">Frites ou légumes</span>
+                        </div>
+                    </div>
+                    <div class="w-2/3 h-3 bg-surface border border-borderSubtle rounded-b-xl mx-auto mt-1"></div>
+                </div>
+
+                <div id="zoneDetailsDouble" class="grid sm:grid-cols-2 gap-3">
+                    <div class="bg-white border border-borderSubtle rounded-2xl p-4 shadow-card">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-copperLight text-copperDark">SYNC</span>
+                        <h4 class="font-bold text-sm mt-2 mb-1">Tout est prêt en même temps</h4>
+                        <p class="text-xs text-muted leading-relaxed">
+                            La zone la plus longue démarre seule, la seconde attend puis se lance automatiquement pour finir à la même seconde.
+                        </p>
+                    </div>
+                    <div class="bg-white border border-borderSubtle rounded-2xl p-4 shadow-card">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-surface text-ink">MATCH</span>
+                        <h4 class="font-bold text-sm mt-2 mb-1">Doubler une quantité</h4>
+                        <p class="text-xs text-muted leading-relaxed">
+                            Copie en un clic les réglages de la Zone 1 sur la Zone 2. Idéal pour faire une double portion de frites ou de nuggets.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="zoneDetailsMega" class="hidden">
+                    <div class="bg-white border border-borderSubtle rounded-2xl p-4 shadow-card">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-copperLight text-copperDark">MEGAZONE 10,4 L</span>
+                        <h4 class="font-bold text-sm mt-2 mb-1">Votre grand plat familial</h4>
+                        <p class="text-xs text-muted leading-relaxed">
+                            Retirez le séparateur central pour cuire un poulet entier de 2 kg, un grand gratin, un gigot ou une grande fournée de légumes rôtis.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             ONGLET 4 : OUTILS (CONVERTISSEUR + MINUTEUR SYNC)
+        ========================================== -->
+        <section id="tab-tools" class="tab-panel hidden space-y-6">
+            <div>
+                <h2 class="text-xl font-extrabold tracking-tight text-ink">Outils pratiques</h2>
+                <p class="text-xs text-muted mt-0.5">Convertissez vos recettes de four et pilotez vos deux tiroirs.</p>
+            </div>
+
+            <!-- Minuteur SYNC intégré -->
+            <div class="bg-white rounded-3xl border border-borderSubtle p-5 shadow-card space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base font-extrabold text-ink flex items-center gap-2">
+                            <i data-lucide="timer" class="w-4 h-4 text-copper"></i> Minuteur SYNC
+                        </h3>
+                        <p id="timerContextLabel" class="text-[11px] text-muted mt-0.5">Réglage libre ou envoyé depuis une recette / un aliment.</p>
+                    </div>
+                    <button onclick="resetTimer()" class="p-2 rounded-xl bg-surface border border-borderSubtle text-ink hover:bg-gray-100 transition" title="Réinitialiser">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Configuration rapide -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-cream rounded-2xl border border-borderSubtle p-3.5 text-center">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-muted block mb-1.5">Zone 1 (min)</span>
+                        <div class="flex items-center justify-center gap-2.5">
+                            <button onclick="adjustTimerInput(1, -1)" class="w-8 h-8 rounded-xl bg-white border border-borderSubtle font-bold shadow-sm active:scale-95 transition">−</button>
+                            <span id="inputZ1" class="text-xl font-extrabold w-7">20</span>
+                            <button onclick="adjustTimerInput(1, 1)" class="w-8 h-8 rounded-xl bg-white border border-borderSubtle font-bold shadow-sm active:scale-95 transition">+</button>
+                        </div>
+                    </div>
+                    <div class="bg-cream rounded-2xl border border-borderSubtle p-3.5 text-center">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-muted block mb-1.5">Zone 2 (min)</span>
+                        <div class="flex items-center justify-center gap-2.5">
+                            <button onclick="adjustTimerInput(2, -1)" class="w-8 h-8 rounded-xl bg-white border border-borderSubtle font-bold shadow-sm active:scale-95 transition">−</button>
+                            <span id="inputZ2" class="text-xl font-extrabold w-7">15</span>
+                            <button onclick="adjustTimerInput(2, 1)" class="w-8 h-8 rounded-xl bg-white border border-borderSubtle font-bold shadow-sm active:scale-95 transition">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bandeau de statut SYNC & Rappel mi-cuisson -->
+                <div id="syncBanner" class="bg-copperLight border border-copper/25 rounded-2xl p-3 text-center text-xs font-semibold text-copperDark">
+                    La Zone 1 démarre immédiatement. La Zone 2 démarrera après 5 min d'attente.
+                </div>
+
+                <div id="shakeBanner" class="hidden bg-ink text-white rounded-2xl p-3 text-center text-xs font-bold flex items-center justify-center gap-2">
+                    <i data-lucide="refresh-cw" class="w-4 h-4 text-copper"></i>
+                    <span id="shakeBannerText">Mi-cuisson : pensez à secouer ou retourner vos aliments !</span>
+                </div>
+
+                <!-- Horloges -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="rounded-2xl border border-borderSubtle bg-surface p-3.5 text-center">
+                        <span class="text-[11px] font-bold uppercase text-muted">Zone 1</span>
+                        <div id="clockZ1" class="text-2xl sm:text-3xl font-extrabold tabular-nums my-1 text-ink">20:00</div>
+                        <span id="statusZ1" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white text-muted border border-borderSubtle">Prête</span>
+                    </div>
+                    <div class="rounded-2xl border border-borderSubtle bg-surface p-3.5 text-center">
+                        <span class="text-[11px] font-bold uppercase text-muted">Zone 2</span>
+                        <div id="clockZ2" class="text-2xl sm:text-3xl font-extrabold tabular-nums my-1 text-ink">15:00</div>
+                        <span id="statusZ2" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white text-muted border border-borderSubtle">En attente</span>
+                    </div>
+                </div>
+
+                <!-- Contrôles du minuteur & Alerte sonore -->
+                <div class="space-y-2.5">
+                    <button id="btnStartTimer" onclick="toggleTimer()" class="w-full py-3.5 rounded-2xl bg-ink text-white font-bold text-sm shadow-sm hover:bg-black active:scale-[0.99] transition flex items-center justify-center gap-2">
+                        <i data-lucide="play" class="w-4 h-4"></i> Démarrer le minuteur SYNC
+                    </button>
+                    <button id="soundToggleBtn" onclick="toggleSound()" class="w-full py-2.5 px-4 rounded-2xl bg-copperLight border border-copper/25 text-copperDark font-bold text-xs hover:bg-copperLight/80 active:scale-[0.99] transition flex items-center justify-center gap-2">
+                        <i id="soundIcon" data-lucide="volume-2" class="w-4 h-4"></i>
+                        <span id="soundLabel">Alerte sonore : Activée</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Convertisseur Four -> Air Fryer -->
+            <div class="bg-white rounded-3xl border border-borderSubtle p-5 shadow-card space-y-5">
+                <div>
+                    <h3 class="text-base font-extrabold text-ink flex items-center gap-2">
+                        <i data-lucide="sliders" class="w-4 h-4 text-copper"></i> Convertisseur Four → Air Fryer
+                    </h3>
+                    <p class="text-[11px] text-muted mt-0.5">Réglez la température et le temps de votre recette de four habituelle.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="text-xs font-bold uppercase tracking-wider text-muted">Température du four</span>
+                            <span class="text-sm font-extrabold text-ink"><span id="ovenTempDisplay">200</span> °C</span>
+                        </div>
+                        <input type="range" id="ovenTemp" min="100" max="250" step="10" value="200" oninput="updateConverter()"
+                            class="w-full accent-copper h-2 bg-surface rounded-lg cursor-pointer">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="text-xs font-bold uppercase tracking-wider text-muted">Temps au four</span>
+                            <span class="text-sm font-extrabold text-ink"><span id="ovenTimeDisplay">30</span> min</span>
+                        </div>
+                        <input type="range" id="ovenTime" min="5" max="90" step="1" value="30" oninput="updateConverter()"
+                            class="w-full accent-copper h-2 bg-surface rounded-lg cursor-pointer">
+                    </div>
+                </div>
+
+                <div class="bg-cream rounded-2xl border border-copper/25 p-4 text-center space-y-2.5">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-white rounded-xl p-3 border border-borderSubtle">
+                            <span class="block text-[10px] font-bold text-muted uppercase">Température</span>
+                            <span id="afTempResult" class="text-2xl font-extrabold text-ink mt-0.5 block">180°C</span>
+                            <span class="text-[10px] text-copperDark font-semibold">-20°C vs four</span>
+                        </div>
+                        <div class="bg-white rounded-xl p-3 border border-borderSubtle">
+                            <span class="block text-[10px] font-bold text-muted uppercase">Durée estimée</span>
+                            <span id="afTimeResult" class="text-2xl font-extrabold text-ink mt-0.5 block">22 min</span>
+                            <span id="afTimeRange" class="text-[10px] text-copperDark font-semibold">entre 22 et 24 min</span>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-muted">
+                        Mode conseillé : <strong id="afModeSuggest" class="text-ink">Air Fry ou Roast</strong>. Vérifiez 2 min avant la fin la première fois.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- NAVIGATION INFÉRIEURE (Mobile-first) -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-borderSubtle shadow-nav">
+        <div class="grid grid-cols-4 px-2 py-2">
+            <button onclick="switchTab('recipes')" data-tab="recipes" class="nav-btn flex flex-col items-center gap-1 py-1 rounded-xl text-copperDark transition">
+                <i data-lucide="book-open" class="w-5 h-5"></i>
+                <span class="text-[10px] font-bold">Recettes</span>
+            </button>
+            <button onclick="switchTab('foods')" data-tab="foods" class="nav-btn flex flex-col items-center gap-1 py-1 rounded-xl text-muted transition">
+                <i data-lucide="utensils" class="w-5 h-5"></i>
+                <span class="text-[10px] font-medium">Aliments</span>
+            </button>
+            <button onclick="switchTab('modes')" data-tab="modes" class="nav-btn flex flex-col items-center gap-1 py-1 rounded-xl text-muted transition">
+                <i data-lucide="flame" class="w-5 h-5"></i>
+                <span class="text-[10px] font-medium">Modes</span>
+            </button>
+            <button onclick="switchTab('tools')" data-tab="tools" class="nav-btn flex flex-col items-center gap-1 py-1 rounded-xl text-muted transition">
+                <i data-lucide="timer" class="w-5 h-5"></i>
+                <span class="text-[10px] font-medium">Outils</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MODALE DÉTAIL RECETTE -->
+    <div id="recipeModal" class="fixed inset-0 z-50 hidden bg-ink/40 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeRecipeModal(event)">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[88vh] overflow-y-auto p-5 sm:p-6 shadow-2xl space-y-4" onclick="event.stopPropagation()">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <span id="modalRecipeZone" class="inline-block px-2.5 py-0.5 rounded-full bg-copperLight text-copperDark text-[10px] font-bold uppercase tracking-wider mb-1.5"></span>
+                    <h3 id="modalRecipeTitle" class="text-xl font-extrabold text-ink leading-tight"></h3>
+                </div>
+                <button onclick="closeRecipeModal()" class="p-2 rounded-full bg-surface text-muted hover:text-ink transition shrink-0">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center bg-cream p-3 rounded-2xl border border-borderSubtle">
+                <div>
+                    <span class="block text-[10px] font-semibold text-muted uppercase">Mode</span>
+                    <span id="modalRecipeMode" class="text-xs font-extrabold text-ink"></span>
+                </div>
+                <div>
+                    <span class="block text-[10px] font-semibold text-muted uppercase">Température</span>
+                    <span id="modalRecipeTemp" class="text-xs font-extrabold text-copperDark"></span>
+                </div>
+                <div>
+                    <span class="block text-[10px] font-semibold text-muted uppercase">Durée</span>
+                    <span id="modalRecipeTime" class="text-xs font-extrabold text-ink"></span>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-muted mb-2">Ingrédients essentiels</h4>
+                <ul id="modalRecipeIngredients" class="space-y-1.5 text-sm text-ink"></ul>
+            </div>
+
+            <div>
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-muted mb-2">Préparation rapide</h4>
+                <ol id="modalRecipeSteps" class="space-y-2 text-sm text-ink/90 list-decimal list-inside"></ol>
+            </div>
+
+            <div class="pt-2 flex gap-2.5">
+                <button id="modalLaunchTimerBtn" class="flex-1 py-3.5 rounded-2xl bg-ink text-white font-bold text-sm hover:bg-black active:scale-[0.98] transition flex items-center justify-center gap-2">
+                    <i data-lucide="timer" class="w-4 h-4 text-copper"></i> Lancer le minuteur
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           ÉTAT & FAVORIS (localStorage)
+        ========================================================= */
+        let favRecipes = JSON.parse(localStorage.getItem('nf_fav_recipes') || '[]');
+        let favFoods = JSON.parse(localStorage.getItem('nf_fav_foods') || '[]');
+        let onlyFavRecipes = false;
+        let onlyFavFoods = false;
+        let activeRecipeCat = 'Toutes';
+        let activeFoodCat = 'Tous';
+
+        function saveFavs() {
+            localStorage.setItem('nf_fav_recipes', JSON.stringify(favRecipes));
+            localStorage.setItem('nf_fav_foods', JSON.stringify(favFoods));
+        }
+
+        /* =========================================================
+           DONNÉES : 15 RECETTES DU QUOTIDIEN
+        ========================================================= */
+        const recipeCategories = ['Toutes', 'Quotidien', 'Week-end', 'Végé', 'Sucré'];
+
+        const recipesData = [
+            {
+                id: 'r1',
+                title: 'Poulet rôti du dimanche',
+                cat: 'Week-end',
+                zoneLabel: 'MegaZone 10,4 L',
+                mode: 'Roast',
+                temp: '190°C',
+                timeLabel: '55 min',
+                z1Min: 55,
+                z2Min: 0,
+                ingredients: ['1 poulet fermier (1,8 kg)', '2 c. à s. d\'huile d\'olive', 'Herbes de Provence, ail, sel, poivre', '1 demi-citron'],
+                steps: ['Retirez le séparateur pour passer en MegaZone.', 'Badigeonnez le poulet d\'huile et d\'épices, glissez le citron à l\'intérieur.', 'Lancez Roast 190°C pour 55 min. Retournez à mi-cuisson pour une peau dorée partout.']
+            },
+            {
+                id: 'r2',
+                title: 'Saumon miel-citron & brocolis',
+                cat: 'Quotidien',
+                zoneLabel: 'SYNC • Z1 + Z2',
+                mode: 'Air Fry',
+                temp: '190°C',
+                timeLabel: '12 min / 9 min',
+                z1Min: 12,
+                z2Min: 9,
+                ingredients: ['2 pavés de saumon', '1 c. à s. de miel + jus de citron', '1 tête de brocolis en fleurettes', '1 filet d\'huile d\'olive, sel'],
+                steps: ['Zone 1 : déposez le saumon badigeonné de miel-citron (12 min à 190°C).', 'Zone 2 : ajoutez les brocolis huilés et salés (9 min à 190°C).', 'Appuyez sur SYNC : tout sera prêt en même temps.']
+            },
+            {
+                id: 'r3',
+                title: 'Frites maison ultra-croustillantes',
+                cat: 'Quotidien',
+                zoneLabel: 'Double Zone ou MegaZone',
+                mode: 'Air Fry',
+                temp: '200°C',
+                timeLabel: '24 min',
+                z1Min: 24,
+                z2Min: 24,
+                ingredients: ['800 g de pommes de terre (Bintje)', '1 c. à s. d\'huile neutre', 'Fleur de sel'],
+                steps: ['Coupez en bâtonnets réguliers et faites tremper 15 min dans l\'eau froide.', 'Séchez très soigneusement avec un torchon propre.', 'Mélangez avec l\'huile et lancez 24 min à 200°C en secouant 2 fois.']
+            },
+            {
+                id: 'r4',
+                title: 'Pommes de terre grenaille à l\'ail',
+                cat: 'Végé',
+                zoneLabel: 'Zone 1 (5,2 L)',
+                mode: 'Roast',
+                temp: '200°C',
+                timeLabel: '22 min',
+                z1Min: 22,
+                z2Min: 0,
+                ingredients: ['600 g de grenailles', '2 c. à s. d\'huile d\'olive', '2 gousses d\'ail hachées', 'Romarin, sel'],
+                steps: ['Coupez les grenailles en deux.', 'Enrobez d\'huile, d\'ail et de romarin.', 'Cuisez 22 min à 200°C en secouant toutes les 7 min.']
+            },
+            {
+                id: 'r5',
+                title: 'Nuggets de poulet maison',
+                cat: 'Quotidien',
+                zoneLabel: 'Zone 1 (5,2 L)',
+                mode: 'Air Fry',
+                temp: '200°C',
+                timeLabel: '12 min',
+                z1Min: 12,
+                z2Min: 0,
+                ingredients: ['400 g de blancs de poulet', '1 œuf battu', 'Chapelure dorée ou corn flakes écrasés', 'Paprika, sel'],
+                steps: ['Coupez le poulet en morceaux réguliers.', 'Trempez dans l\'œuf puis dans la chapelure épicée.', 'Disposez sans superposer, un pschitt d\'huile et 12 min à 200°C.']
+            },
+            {
+                id: 'r6',
+                title: 'Gratin de courgettes express',
+                cat: 'Végé',
+                zoneLabel: 'MegaZone 10,4 L',
+                mode: 'Bake',
+                temp: '170°C',
+                timeLabel: '22 min',
+                z1Min: 22,
+                z2Min: 0,
+                ingredients: ['3 courgettes', '20 cl de crème liquide', '80 g de fromage râpé', 'Ail, muscade, sel'],
+                steps: ['Coupez les courgettes en fines rondelles et placez-les dans un plat adapté à la MegaZone.', 'Versez la crème assaisonnée et parsemez de fromage.', 'Lancez Bake 170°C pendant 22 min.']
+            },
+            {
+                id: 'r7',
+                title: 'Quiche lorraine sans pâte',
+                cat: 'Quotidien',
+                zoneLabel: 'MegaZone 10,4 L',
+                mode: 'Bake',
+                temp: '160°C',
+                timeLabel: '25 min',
+                z1Min: 25,
+                z2Min: 0,
+                ingredients: ['3 œufs', '25 cl de crème', '150 g de lardons', '100 g de gruyère râpé'],
+                steps: ['Battez les œufs avec la crème, poivrez.', 'Ajoutez les lardons et le fromage dans un moule rond adapté.', 'Cuisez en mode Bake 160°C pendant 25 min.']
+            },
+            {
+                id: 'r8',
+                title: 'Pizza réchauffée comme neuve',
+                cat: 'Quotidien',
+                zoneLabel: 'Zone 1 (5,2 L)',
+                mode: 'Reheat',
+                temp: '170°C',
+                timeLabel: '4 min',
+                z1Min: 4,
+                z2Min: 0,
+                ingredients: ['2 à 3 parts de pizza de la veille'],
+                steps: ['Posez directement les parts sur la grille.', 'Lancez Reheat 170°C pour 4 min.', 'La pâte redevient croustillante et le fromage fondant !']
+            },
+            {
+                id: 'r9',
+                title: 'Légumes rôtis méditerranéens',
+                cat: 'Végé',
+                zoneLabel: 'MegaZone 10,4 L',
+                mode: 'Air Fry',
+                temp: '195°C',
+                timeLabel: '16 min',
+                z1Min: 16,
+                z2Min: 0,
+                ingredients: ['1 courgette, 1 poivron, 1 aubergine', '1 oignon rouge', '2 c. à s. d\'huile d\'olive', 'Thym, sel, poivre'],
+                steps: ['Coupez tous les légumes en cubes de même taille.', 'Mélangez avec l\'huile et le thym.', 'Lancez Air Fry 195°C pour 16 min en secouant à mi-cuisson.']
+            },
+            {
+                id: 'r10',
+                title: 'Cabillaud en croûte d\'herbes',
+                cat: 'Quotidien',
+                zoneLabel: 'Zone 1 (5,2 L)',
+                mode: 'Roast',
+                temp: '180°C',
+                timeLabel: '12 min',
+                z1Min: 12,
+                z2Min: 0,
+                ingredients: ['2 dos de cabillaud', '2 c. à s. de chapelure', 'Persil, ciboulette, zeste de citron', '1 c. à s. d\'huile d\'olive'],
+                steps: ['Mélangez chapelure, herbes, zeste et huile.', 'Tassez ce mélange sur le dessus des dos de cabillaud.', 'Lancez Roast 180°C pendant 12 min.']
+            },
+            {
+                id: 'r11',
+                title: 'Cookies moelleux aux pépites',
+                cat: 'Sucré',
+                zoneLabel: 'MegaZone 10,4 L',
+                mode: 'Bake',
+                temp: '160°C',
+                timeLabel: '10 min',
+                z1Min: 10,
+                z2Min: 0,
+                ingredients: ['100 g de beurre mou', '80 g de sucre roux', '1 œuf', '160 g de farine + 100 g de pépites'],
+                steps: ['Mélangez beurre et sucre, ajoutez l\'œuf puis farine et pépites.', 'Formez 6 à 8 boules espacées sur papier cuisson perforé.', 'Cuisez 10 min à 160°C : laissez tiédir pour qu\'ils se raffermissent.']
+            },
+            {
+                id: 'r12',
+                title: 'Moelleux au chocolat cœur coulant',
+                cat: 'Sucré',
+                zoneLabel: 'Zone 1 (ramequins)',
+                mode: 'Bake',
+                temp: '160°C',
+                timeLabel: '10 min',
+                z1Min: 10,
+                z2Min: 0,
+                ingredients: ['100 g de chocolat noir', '60 g de beurre', '2 œufs', '50 g de sucre + 30 g de farine'],
+                steps: ['Faites fondre chocolat et beurre. Ajoutez œufs, sucre et farine.', 'Répartissez dans 2 à 3 ramequins beurrés.', 'Lancez Bake 160°C pendant 9 à 10 min.']
+            },
+            {
+                id: 'r13',
+                title: 'Granola maison doré',
+                cat: 'Sucré',
+                zoneLabel: 'MegaZone 10,4 L',
+                mode: 'Bake',
+                temp: '150°C',
+                timeLabel: '14 min',
+                z1Min: 14,
+                z2Min: 0,
+                ingredients: ['200 g de flocons d\'avoine', '60 g d\'amandes ou noisettes', '3 c. à s. de miel ou sirop d\'érable', '2 c. à s. d\'huile de coco'],
+                steps: ['Mélangez tous les ingrédients dans un saladier.', 'Étalez sur un papier cuisson perforé.', 'Lancez Bake 150°C pour 14 min en remuant toutes les 5 min.']
+            },
+            {
+                id: 'r14',
+                title: 'Brioche perdue express',
+                cat: 'Sucré',
+                zoneLabel: 'Zone 1 (5,2 L)',
+                mode: 'Air Fry',
+                temp: '180°C',
+                timeLabel: '7 min',
+                z1Min: 7,
+                z2Min: 0,
+                ingredients: ['4 tranches de brioche rassise', '1 œuf', '10 cl de lait', '1 c. à s. de sucre vanillé'],
+                steps: ['Battez œuf, lait et sucre vanillé.', 'Trempez rapidement les tranches de brioche.', 'Posez sur la grille et lancez Air Fry 180°C pour 7 min (retournez à 4 min).']
+            },
+            {
+                id: 'r15',
+                title: 'Pain rassis ravivé',
+                cat: 'Quotidien',
+                zoneLabel: 'Zone 1 (5,2 L)',
+                mode: 'Reheat',
+                temp: '160°C',
+                timeLabel: '4 min',
+                z1Min: 4,
+                z2Min: 0,
+                ingredients: ['1 baguette ou morceau de pain de la veille', 'Un peu d\'eau du robinet'],
+                steps: ['Passez très rapidement la croûte du pain sous un filet d\'eau.', 'Déposez directement dans le panier.', 'Lancez Reheat 160°C pour 4 min : comme sorti de la boulangerie !']
+            }
+        ];
+
+        /* =========================================================
+           DONNÉES : 42 ALIMENTS
+        ========================================================= */
+        const foodCategories = ['Tous', 'Légumes', 'Viandes', 'Poissons', 'Frites & Féculents', 'Surgelés', 'Pains & Sucré'];
+
+        const foodsData = [
+            // Légumes
+            { id: 'f1', name: 'Brocolis en fleurettes', cat: 'Légumes', mode: 'Air Fry', temp: '190°C', time: '9 min', min: 9, cut: 'Fleurettes moyennes', tip: 'Un filet d\'huile pour éviter de brûler les pointes.' },
+            { id: 'f2', name: 'Courgettes en dés', cat: 'Légumes', mode: 'Air Fry', temp: '195°C', time: '14 min', min: 14, cut: 'Cubes de 2 cm', tip: 'Secouer à mi-cuisson, saler en fin de cuisson.' },
+            { id: 'f3', name: 'Carottes rôties', cat: 'Légumes', mode: 'Roast', temp: '190°C', time: '18 min', min: 18, cut: 'Bâtonnets fins', tip: 'Un peu de miel ou cumin pour caraméliser.' },
+            { id: 'f4', name: 'Chou-fleur', cat: 'Légumes', mode: 'Air Fry', temp: '190°C', time: '14 min', min: 14, cut: 'Petits bouquets', tip: 'Enrober d\'huile et de paprika doux.' },
+            { id: 'f5', name: 'Poivrons', cat: 'Légumes', mode: 'Air Fry', temp: '195°C', time: '12 min', min: 12, cut: 'Lanières', tip: 'Secouer à mi-cuisson.' },
+            { id: 'f6', name: 'Aubergines', cat: 'Légumes', mode: 'Air Fry', temp: '195°C', time: '16 min', min: 16, cut: 'Cubes ou rondelles', tip: 'Elles aiment un léger filet d\'huile d\'olive.' },
+            { id: 'f7', name: 'Asperges vertes', cat: 'Légumes', mode: 'Air Fry', temp: '190°C', time: '8 min', min: 8, cut: 'Entières', tip: 'Un pschitt d\'huile et du parmesan à la fin.' },
+            { id: 'f8', name: 'Champignons de Paris', cat: 'Légumes', mode: 'Air Fry', temp: '190°C', time: '10 min', min: 10, cut: 'Coupés en 2 ou 4', tip: 'Ne pas saler avant cuisson pour éviter l\'eau.' },
+            { id: 'f9', name: 'Haricots verts frais', cat: 'Légumes', mode: 'Air Fry', temp: '190°C', time: '10 min', min: 10, cut: 'Équeutés', tip: 'Secouer à mi-cuisson.' },
+            { id: 'f10', name: 'Tomates cerises', cat: 'Légumes', mode: 'Roast', temp: '190°C', time: '8 min', min: 8, cut: 'Entières', tip: 'Parfaites rôties avec un filet d\'huile et du thym.' },
+
+            // Viandes
+            { id: 'f11', name: 'Poulet entier (1,8 kg)', cat: 'Viandes', mode: 'Roast', temp: '190°C', time: '55 min', min: 55, cut: 'Entier (MegaZone)', tip: 'Sans séparateur. Retourner à mi-cuisson.' },
+            { id: 'f12', name: 'Cuisses de poulet', cat: 'Viandes', mode: 'Air Fry', temp: '200°C', time: '22 min', min: 22, cut: 'Entières', tip: 'Peau vers le haut sur la fin pour bien croustiller.' },
+            { id: 'f13', name: 'Blancs de poulet', cat: 'Viandes', mode: 'Air Fry', temp: '190°C', time: '14 min', min: 14, cut: 'Entiers ou escalopes', tip: 'Un peu d\'huile ou marinade pour rester moelleux.' },
+            { id: 'f14', name: 'Aiguillettes de poulet', cat: 'Viandes', mode: 'Air Fry', temp: '190°C', time: '10 min', min: 10, cut: 'Entières', tip: 'Retourner à mi-cuisson.' },
+            { id: 'f15', name: 'Saucisses / Chipolatas', cat: 'Viandes', mode: 'Air Fry', temp: '190°C', time: '12 min', min: 12, cut: 'Entières', tip: 'Ne pas piquer pour garder le jus.' },
+            { id: 'f16', name: 'Merguez', cat: 'Viandes', mode: 'Air Fry', temp: '190°C', time: '10 min', min: 10, cut: 'Entières', tip: 'Pensez à secouer à mi-cuisson.' },
+            { id: 'f17', name: 'Steak haché frais', cat: 'Viandes', mode: 'Air Fry', temp: '190°C', time: '9 min', min: 9, cut: '125–150 g', tip: 'À point en 9 min, rosé en 7 min.' },
+            { id: 'f18', name: 'Magret de canard', cat: 'Viandes', mode: 'Roast', temp: '190°C', time: '16 min', min: 16, cut: 'Quadrillé côté peau', tip: 'Peau vers le bas 8 min puis côté chair 8 min.' },
+            { id: 'f19', name: 'Côtes de porc', cat: 'Viandes', mode: 'Air Fry', temp: '190°C', time: '14 min', min: 14, cut: 'Épaisseur 2 cm', tip: 'Retourner à mi-cuisson.' },
+            { id: 'f20', name: 'Boulettes de viande', cat: 'Viandes', mode: 'Air Fry', temp: '190°C', time: '12 min', min: 12, cut: 'Taille noix', tip: 'Secouer à mi-cuisson.' },
+
+            // Poissons
+            { id: 'f21', name: 'Pavés de saumon', cat: 'Poissons', mode: 'Air Fry', temp: '190°C', time: '11 min', min: 11, cut: '150 g avec peau', tip: 'Peau vers le bas, inutile de retourner.' },
+            { id: 'f22', name: 'Dos de cabillaud', cat: 'Poissons', mode: 'Roast', temp: '180°C', time: '12 min', min: 12, cut: 'Épais', tip: 'Filet d\'huile d\'olive et citron en fin de cuisson.' },
+            { id: 'f23', name: 'Crevettes crues', cat: 'Poissons', mode: 'Air Fry', temp: '200°C', time: '7 min', min: 7, cut: 'Décortiquées', tip: 'Secouer à mi-cuisson.' },
+            { id: 'f24', name: 'Filet de dorade / bar', cat: 'Poissons', mode: 'Roast', temp: '185°C', time: '10 min', min: 10, cut: 'Avec peau', tip: 'Côté peau vers le bas sur papier perforé.' },
+            { id: 'f25', name: 'Noix de Saint-Jacques', cat: 'Poissons', mode: 'Air Fry', temp: '200°C', time: '6 min', min: 6, cut: 'Fraîches', tip: 'Un léger filet de beurre fondu avant.' },
+
+            // Frites & Féculents
+            { id: 'f26', name: 'Frites maison', cat: 'Frites & Féculents', mode: 'Air Fry', temp: '200°C', time: '24 min', min: 24, cut: 'Bâtonnets 1 cm', tip: 'Tremper, sécher, 1 c. à s. d\'huile. Secouer 2 fois.' },
+            { id: 'f27', name: 'Potatoes / Quartiers', cat: 'Frites & Féculents', mode: 'Roast', temp: '200°C', time: '22 min', min: 22, cut: 'Quartiers avec peau', tip: 'Mélanger avec paprika et huile d\'olive.' },
+            { id: 'f28', name: 'Pommes de terre grenaille', cat: 'Frites & Féculents', mode: 'Roast', temp: '200°C', time: '22 min', min: 22, cut: 'Coupées en 2', tip: 'Secouer toutes les 7 min.' },
+            { id: 'f29', name: 'Patate douce en frites', cat: 'Frites & Féculents', mode: 'Air Fry', temp: '190°C', time: '16 min', min: 16, cut: 'Bâtonnets fins', tip: '1 c. à c. de maïzena aide à les rendre croustillantes.' },
+            { id: 'f30', name: 'Pomme de terre au four', cat: 'Frites & Féculents', mode: 'Roast', temp: '200°C', time: '40 min', min: 40, cut: 'Entière piquée', tip: 'Frotter avec un peu d\'huile et de sel.' },
+
+            // Surgelés
+            { id: 'f31', name: 'Frites surgelées', cat: 'Surgelés', mode: 'Max Crisp', temp: '240°C', time: '15 min', min: 15, cut: '500 g par zone', tip: 'Secouer à mi-cuisson.' },
+            { id: 'f32', name: 'Nuggets surgelés', cat: 'Surgelés', mode: 'Max Crisp', temp: '240°C', time: '9 min', min: 9, cut: 'Sans superposer', tip: 'Très croustillants sans aucune huile.' },
+            { id: 'f33', name: 'Cordon bleu surgelé', cat: 'Surgelés', mode: 'Air Fry', temp: '190°C', time: '13 min', min: 13, cut: 'Entier', tip: 'Retourner à mi-cuisson.' },
+            { id: 'f34', name: 'Poisson pané surgelé', cat: 'Surgelés', mode: 'Max Crisp', temp: '240°C', time: '10 min', min: 10, cut: 'Bâtonnets / carrés', tip: 'Retourner à mi-cuisson.' },
+            { id: 'f35', name: 'Nems / Samoussas', cat: 'Surgelés', mode: 'Air Fry', temp: '200°C', time: '12 min', min: 12, cut: 'Sans superposer', tip: 'Un léger pschitt d\'huile pour le doré.' },
+            { id: 'f36', name: 'Croissants / Pains au choc.', cat: 'Surgelés', mode: 'Bake', temp: '160°C', time: '14 min', min: 14, cut: 'Sur papier perforé', tip: 'Espacer pour qu\'ils puissent gonfler.' },
+            { id: 'f37', name: 'Oignons rings', cat: 'Surgelés', mode: 'Max Crisp', temp: '240°C', time: '8 min', min: 8, cut: 'En une couche', tip: 'Secouer une fois.' },
+
+            // Pains & Sucré
+            { id: 'f38', name: 'Pain rassis à raviver', cat: 'Pains & Sucré', mode: 'Reheat', temp: '160°C', time: '4 min', min: 4, cut: 'Baguette / boule', tip: 'Passer rapidement sous l\'eau avant.' },
+            { id: 'f39', name: 'Part de pizza (reste)', cat: 'Pains & Sucré', mode: 'Reheat', temp: '170°C', time: '4 min', min: 4, cut: '1 à 3 parts', tip: 'Pâte croustillante garantie.' },
+            { id: 'f40', name: 'Croque-monsieur', cat: 'Pains & Sucré', mode: 'Air Fry', temp: '190°C', time: '8 min', min: 8, cut: 'Complet', tip: 'Retourner à mi-cuisson pour dorer les 2 faces.' },
+            { id: 'f41', name: 'Pommes rôties', cat: 'Pains & Sucré', mode: 'Roast', temp: '180°C', time: '14 min', min: 14, cut: 'Quartiers ou entières', tip: 'Cannelle et noisette de beurre.' },
+            { id: 'f42', name: 'Muffins / Cupcakes', cat: 'Pains & Sucré', mode: 'Bake', temp: '160°C', time: '15 min', min: 15, cut: 'Moules silicone', tip: 'Vérifier avec la pointe d\'un couteau.' }
+        ];
+
+        /* =========================================================
+           DONNÉES : 7 MODES SIMPLIFIÉS
+        ========================================================= */
+        const modesData = [
+            { name: 'Max Crisp', temp: '240°C', fan: 'Forte', fanLevel: 3, icon: 'zap', summary: 'Croustillant express pour les surgelés.', details: 'Parfait pour les frites surgelées, nuggets, bâtonnets de poisson et nems. À éviter pour les plats fragiles qui brûleraient vite en surface.' },
+            { name: 'Air Fry', temp: '200°C', fan: 'Forte', fanLevel: 3, icon: 'wind', summary: 'Votre mode de tous les jours.', details: 'Fait circuler l\'air très vite pour dorer avec très peu d\'huile : frites maison, légumes, poulet, poisson pané, croque-monsieur.' },
+            { name: 'Roast (Rôtir)', temp: '190°C', fan: 'Moyenne', fanLevel: 2, icon: 'beef', summary: 'Tendreté à cœur et surface dorée.', details: 'Idéal pour un poulet entier en MegaZone, des pommes de terre grenaille, un pavé de poisson épais ou des pommes rôties.' },
+            { name: 'Bake (Cuire)', temp: '160°C', fan: 'Douce', fanLevel: 1, icon: 'cake-slice', summary: 'Comme votre four traditionnel.', details: 'Ventilation douce pour que les gâteaux lèvent bien sans sécher : cakes, cookies, quiches, gratins et viennoiseries.' },
+            { name: 'Reheat (Réchauffer)', temp: '170°C', fan: 'Douce', fanLevel: 1, icon: 'repeat', summary: 'Fini le mou du micro-ondes !', details: 'Redonne du croustillant en 4 minutes aux parts de pizza, frites de la veille, quiches et pain rassis.' },
+            { name: 'Prove (Faire lever)', temp: '35°C', fan: 'Douce', fanLevel: 1, icon: 'clock', summary: 'Pour faire pousser vos pâtes.', details: 'Crée une douce chaleur stable pour faire lever une pâte à pizza, à pain ou à brioche maison.' },
+            { name: 'Dehydrate', temp: '60°C', fan: 'Douce', fanLevel: 1, icon: 'sun', summary: 'Séchage lent des fruits et herbes.', details: 'Permet de préparer des chips de pomme, des tomates séchées ou des herbes aromatiques maison.' }
+        ];
+
+        /* =========================================================
+           INITIALISATION & NAVIGATION
+        ========================================================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            renderRecipeFilters();
+            renderRecipes();
+            renderFoodFilters();
+            renderFoods();
+            renderModes();
+            selectPanelItem('airFry');
+            updateConverter();
+            resetTimer();
+            lucide.createIcons();
+        });
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            // Mobile bottom nav
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isActive = btn.dataset.tab === tabId;
+                btn.classList.toggle('text-copperDark', isActive);
+                btn.classList.toggle('text-muted', !isActive);
+                const label = btn.querySelector('span');
+                label.classList.toggle('font-bold', isActive);
+                label.classList.toggle('font-medium', !isActive);
+            });
+
+            // Desktop top nav
+            document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
+                const isActive = btn.dataset.tab === tabId;
+                if (isActive) {
+                    btn.className = 'nav-btn-desktop px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-copperDark shadow-sm transition';
+                } else {
+                    btn.className = 'nav-btn-desktop px-3.5 py-1.5 rounded-xl text-xs font-medium text-muted hover:text-ink transition';
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleFirstSteps() {
+            const body = document.getElementById('firstStepsBody');
+            const chevron = document.getElementById('firstStepsChevron');
+            const isHidden = body.classList.contains('hidden');
+            body.classList.toggle('hidden', !isHidden);
+            chevron.classList.toggle('rotate-180', isHidden);
+        }
+
+        /* =========================================================
+           RECETTES : FILTRES, FAVORIS & MODALE
+        ========================================================= */
+        function renderRecipeFilters() {
+            const container = document.getElementById('recipeFilters');
+            container.innerHTML = recipeCategories.map(cat => `
+                <button onclick="setRecipeCat('${cat}')"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition border ${
+                        activeRecipeCat === cat
+                            ? 'bg-ink text-white border-ink'
+                            : 'bg-white text-muted border-borderSubtle hover:text-ink'
+                    }">${cat}</button>`).join('');
+        }
+
+        function setRecipeCat(cat) {
+            activeRecipeCat = cat;
+            renderRecipeFilters();
+            renderRecipes();
+        }
+
+        function toggleRecipeFavFilter() {
+            onlyFavRecipes = !onlyFavRecipes;
+            const btn = document.getElementById('btnRecipeFavFilter');
+            btn.className = onlyFavRecipes
+                ? 'px-3 py-1.5 rounded-full text-xs font-bold border border-copper bg-copperLight text-copperDark flex items-center gap-1.5 transition shrink-0'
+                : 'px-3 py-1.5 rounded-full text-xs font-semibold border border-borderSubtle bg-white text-muted flex items-center gap-1.5 transition shrink-0';
+            renderRecipes();
+        }
+
+        function toggleFavRecipe(id, event) {
+            event.stopPropagation();
+            if (favRecipes.includes(id)) {
+                favRecipes = favRecipes.filter(x => x !== id);
+            } else {
+                favRecipes.push(id);
+            }
+            saveFavs();
+            renderRecipes();
+        }
+
+        function renderRecipes() {
+            const container = document.getElementById('recipesList');
+            const list = recipesData.filter(r => {
+                const matchCat = activeRecipeCat === 'Toutes' || r.cat === activeRecipeCat;
+                const matchFav = !onlyFavRecipes || favRecipes.includes(r.id);
+                return matchCat && matchFav;
+            });
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="sm:col-span-2 text-center py-8 text-sm text-muted bg-white rounded-3xl border border-borderSubtle">Aucune recette dans cette sélection.</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(r => {
+                const isFav = favRecipes.includes(r.id);
+                return `
+                <article onclick="openRecipeModal('${r.id}')" class="bg-white border border-borderSubtle rounded-3xl p-4 shadow-card hover:border-copper/40 transition cursor-pointer flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-copperLight text-copperDark text-[10px] font-bold">${r.zoneLabel}</span>
+                            <button onclick="toggleFavRecipe('${r.id}', event)" class="p-1 text-muted hover:text-copper transition" title="Ajouter aux favoris">
+                                <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-copper text-copper' : ''}"></i>
+                            </button>
+                        </div>
+                        <h3 class="font-bold text-sm sm:text-base text-ink mt-2 leading-snug">${r.title}</h3>
+                        <p class="text-[11px] text-muted mt-1">${r.mode} • ${r.temp} • ${r.timeLabel}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-2.5 border-t border-borderSubtle/60">
+                        <span class="text-[11px] font-semibold text-copperDark">Voir la recette</span>
+                        <button onclick="event.stopPropagation(); sendToTimer(${r.z1Min}, ${r.z2Min}, '${r.title.replace(/'/g, "\\'")}')"
+                            class="px-2.5 py-1 rounded-xl bg-surface hover:bg-copperLight text-[11px] font-bold text-ink flex items-center gap-1 transition">
+                            <i data-lucide="timer" class="w-3 h-3 text-copper"></i> Minuteur
+                        </button>
+                    </div>
+                </article>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function openRecipeModal(id) {
+            const r = recipesData.find(x => x.id === id);
+            if (!r) return;
+            document.getElementById('modalRecipeZone').textContent = r.zoneLabel;
+            document.getElementById('modalRecipeTitle').textContent = r.title;
+            document.getElementById('modalRecipeMode').textContent = r.mode;
+            document.getElementById('modalRecipeTemp').textContent = r.temp;
+            document.getElementById('modalRecipeTime').textContent = r.timeLabel;
+            document.getElementById('modalRecipeIngredients').innerHTML = r.ingredients.map(i => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-copper shrink-0"></span><span>${i}</span></li>`).join('');
+            document.getElementById('modalRecipeSteps').innerHTML = r.steps.map(s => `<li class="leading-relaxed">${s}</li>`).join('');
+            document.getElementById('modalLaunchTimerBtn').onclick = () => {
+                closeRecipeModal();
+                sendToTimer(r.z1Min, r.z2Min, r.title);
+            };
+            document.getElementById('recipeModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeRecipeModal() {
+            document.getElementById('recipeModal').classList.add('hidden');
+        }
+
+        /* =========================================================
+           ALIMENTS : RECHERCHE, FILTRES & FAVORIS
+        ========================================================= */
+        function renderFoodFilters() {
+            const container = document.getElementById('categoryFilters');
+            container.innerHTML = foodCategories.map(cat => `
+                <button onclick="setFoodCat('${cat}')"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition border ${
+                        activeFoodCat === cat
+                            ? 'bg-ink text-white border-ink'
+                            : 'bg-white text-muted border-borderSubtle hover:text-ink'
+                    }">${cat}</button>`).join('');
+        }
+
+        function setFoodCat(cat) {
+            activeFoodCat = cat;
+            renderFoodFilters();
+            renderFoods();
+        }
+
+        function toggleFoodFavFilter() {
+            onlyFavFoods = !onlyFavFoods;
+            const btn = document.getElementById('btnFoodFavFilter');
+            btn.className = onlyFavFoods
+                ? 'px-3 py-1.5 rounded-full text-xs font-bold border border-copper bg-copperLight text-copperDark flex items-center gap-1.5 transition shrink-0'
+                : 'px-3 py-1.5 rounded-full text-xs font-semibold border border-borderSubtle bg-white text-muted flex items-center gap-1.5 transition shrink-0';
+            renderFoods();
+        }
+
+        function toggleFavFood(id) {
+            if (favFoods.includes(id)) {
+                favFoods = favFoods.filter(x => x !== id);
+            } else {
+                favFoods.push(id);
+            }
+            saveFavs();
+            renderFoods();
+        }
+
+        function renderFoods() {
+            const query = document.getElementById('foodSearch').value.toLowerCase().trim();
+            const container = document.getElementById('foodList');
+            const filtered = foodsData.filter(item => {
+                const matchCat = activeFoodCat === 'Tous' || item.cat === activeFoodCat;
+                const matchFav = !onlyFavFoods || favFoods.includes(item.id);
+                const matchQuery = item.name.toLowerCase().includes(query) || item.mode.toLowerCase().includes(query) || item.cat.toLowerCase().includes(query);
+                return matchCat && matchFav && matchQuery;
+            });
+
+            document.getElementById('foodCount').textContent = `${filtered.length} aliment${filtered.length > 1 ? 's' : ''} affiché${filtered.length > 1 ? 's' : ''}`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="sm:col-span-2 text-center py-8 text-sm text-muted bg-white rounded-3xl border border-borderSubtle">Aucun aliment trouvé.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const isFav = favFoods.includes(item.id);
+                return `
+                <div class="bg-white border border-borderSubtle rounded-2xl p-4 shadow-card flex flex-col justify-between gap-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <h3 class="font-bold text-sm text-ink">${item.name}</h3>
+                                <button onclick="toggleFavFood('${item.id}')" class="text-muted hover:text-copper transition" title="Favori">
+                                    <i data-lucide="heart" class="w-3.5 h-3.5 ${isFav ? 'fill-copper text-copper' : ''}"></i>
+                                </button>
+                            </div>
+                            <span class="inline-block mt-1 text-[11px] text-muted">${item.mode} • ${item.cut}</span>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <span class="text-sm font-extrabold text-copperDark block">${item.temp}</span>
+                            <span class="text-xs font-bold text-ink">${item.time}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-borderSubtle/60">
+                        <p class="text-[11px] text-muted leading-snug"><strong class="text-ink">Astuce :</strong> ${item.tip}</p>
+                        <button onclick="sendToTimer(${item.min}, 0, '${item.name.replace(/'/g, "\\'")}')"
+                            class="px-2.5 py-1.5 rounded-xl bg-surface hover:bg-copperLight text-[10px] font-bold text-ink flex items-center gap-1 shrink-0 transition" title="Envoyer au minuteur">
+                            <i data-lucide="timer" class="w-3 h-3 text-copper"></i> Chrono
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        /* =========================================================
+           MODES & PANNEAU INTERACTIF AF500EUWH
+        ========================================================= */
+        const panelItemsData = {
+            power: {
+                title: 'Bouton Power (Marche / Arrêt)',
+                temp: 'Veille',
+                fan: 'Contrôle général',
+                icon: 'power',
+                screen1: 'ON',
+                screen2: 'OFF',
+                desc: 'Allume et éteint l\'appareil. Un appui long met fin aux cuissons en cours en toute sécurité.'
+            },
+            tempTime: {
+                title: 'Flèches TEMP / TIME',
+                temp: '40–240°C',
+                fan: 'Réglage précis',
+                icon: 'sliders-horizontal',
+                screen1: '200°C',
+                screen2: '15:00',
+                desc: 'Ajustez la température (de 40°C à 240°C selon le mode) et la durée à la minute près pour la zone sélectionnée.'
+            },
+            zones: {
+                title: 'Écran digital Zone 1 & Zone 2',
+                temp: '2 × 5,2 L',
+                fan: 'Indépendantes',
+                icon: 'layout-grid',
+                screen1: '190°C',
+                screen2: '200°C',
+                desc: 'Affiche simultanément la température et le compte à rebours de chaque tiroir quand le séparateur central est en place.'
+            },
+            startStop: {
+                title: 'Bouton START / STOP',
+                temp: 'Lancer',
+                fan: 'Pause / Reprise',
+                icon: 'play',
+                screen1: '200°C',
+                screen2: '15:00',
+                desc: 'Démarre la cuisson ou la met en pause si vous souhaitez ouvrir le tiroir pour secouer ou vérifier vos aliments.'
+            },
+            maxCrisp: {
+                title: 'Max Crisp',
+                temp: '240°C',
+                fan: 'Ventilation : Forte',
+                icon: 'zap',
+                screen1: '240°C',
+                screen2: '15:00',
+                desc: 'Croustillant express pour les surgelés : frites surgelées, nuggets, bâtonnets de poisson et nems sans ajouter d\'huile.'
+            },
+            airFry: {
+                title: 'Air Fry',
+                temp: '200°C',
+                fan: 'Ventilation : Forte',
+                icon: 'wind',
+                screen1: '200°C',
+                screen2: '20:00',
+                desc: 'Votre mode de tous les jours. Fait circuler l\'air très vite pour dorer avec très peu d\'huile : frites maison, légumes, poulet, poisson pané, croque-monsieur.'
+            },
+            roast: {
+                title: 'Roast (Rôtir)',
+                temp: '190°C',
+                fan: 'Ventilation : Moyenne',
+                icon: 'beef',
+                screen1: '190°C',
+                screen2: '25:00',
+                desc: 'Tendreté à cœur et surface dorée. Idéal pour un poulet entier en MegaZone, des pommes de terre grenaille, un pavé de poisson épais ou des pommes rôties.'
+            },
+            bake: {
+                title: 'Bake (Cuire au four)',
+                temp: '160°C',
+                fan: 'Ventilation : Douce',
+                icon: 'cake-slice',
+                screen1: '160°C',
+                screen2: '20:00',
+                desc: 'Comme votre four traditionnel. Ventilation douce pour que les gâteaux lèvent bien sans sécher : cakes, cookies, quiches, gratins et viennoiseries.'
+            },
+            reheat: {
+                title: 'Reheat (Réchauffer)',
+                temp: '170°C',
+                fan: 'Ventilation : Douce',
+                icon: 'repeat',
+                screen1: '170°C',
+                screen2: '04:00',
+                desc: 'Fini le mou du micro-ondes ! Redonne du croustillant en 4 minutes aux parts de pizza, frites de la veille, quiches et pain rassis.'
+            },
+            dehydrate: {
+                title: 'Dehydrate (Déshydrater)',
+                temp: '60°C',
+                fan: 'Ventilation : Douce',
+                icon: 'sun',
+                screen1: '60°C',
+                screen2: '06:00',
+                desc: 'Séchage lent des fruits, légumes et herbes aromatiques pour préparer des chips de pomme ou tomates séchées maison.'
+            },
+            prove: {
+                title: 'Prove (Faire lever)',
+                temp: '35°C',
+                fan: 'Ventilation : Douce',
+                icon: 'clock',
+                screen1: '35°C',
+                screen2: '01:00',
+                desc: 'Crée une douce chaleur stable pour faire pousser vos pâtes à pain, à pizza ou à brioche maison.'
+            },
+            megaZone: {
+                title: 'MegaZone (10,4 L)',
+                temp: 'Unifiée',
+                fan: 'Sans séparateur',
+                icon: 'flame',
+                screen1: '190°C',
+                screen2: '55:00',
+                desc: 'Retirez le séparateur central et appuyez sur MEGAZONE : tout le tiroir fonctionne comme un grand four familial de 10,4 L.'
+            },
+            sync: {
+                title: 'SYNC (Fin simultanée)',
+                temp: 'Z1 + Z2',
+                fan: 'Synchronisation',
+                icon: 'timer',
+                screen1: '190°C',
+                screen2: 'HOLD',
+                desc: 'La zone au temps le plus long démarre seule ; la seconde attend (HOLD) puis se lance automatiquement pour que tout soit prêt en même temps.'
+            },
+            match: {
+                title: 'MATCH (Double portion)',
+                temp: 'Z1 = Z2',
+                fan: 'Copie instantanée',
+                icon: 'copy',
+                screen1: '200°C',
+                screen2: '200°C',
+                desc: 'Copie instantanément la température et le temps de la Zone 1 sur la Zone 2. Idéal pour doubler une grande quantité de frites ou de nuggets.'
+            }
+        };
+
+        function selectPanelItem(key) {
+            const info = panelItemsData[key];
+            if (!info) return;
+
+            // Mise à jour de l'écran digital simulé
+            const s1 = document.getElementById('panelScreenZ1');
+            const s2 = document.getElementById('panelScreenZ2');
+            if (s1) s1.textContent = info.screen1;
+            if (s2) s2.textContent = info.screen2;
+
+            // Mise en surbrillance de la zone cliquée
+            document.querySelectorAll('#interactivePanel .panel-btn').forEach(group => {
+                const isSelected = group.dataset.key === key;
+                const dot = group.querySelector('.mode-dot');
+                const rect = group.querySelector('rect');
+                const text = group.querySelector('text');
+                if (dot) {
+                    dot.setAttribute('fill', isSelected ? '#C2843C' : '#4D4943');
+                }
+                if (rect && rect.getAttribute('fill') !== 'transparent') {
+                    rect.setAttribute('stroke', isSelected ? '#C2843C' : (group.dataset.key === 'startStop' ? '#C2843C' : '#6E6A63'));
+                    rect.setAttribute('stroke-width', isSelected ? '2.4' : '1.3');
+                } else if (rect) {
+                    rect.setAttribute('fill', isSelected ? 'rgba(194, 132, 60, 0.2)' : 'transparent');
+                }
+                if (text && dot) {
+                    text.setAttribute('fill', isSelected ? '#FFFFFF' : '#E6E2DA');
+                }
+            });
+
+            // Mise à jour de la fiche explicative
+            document.getElementById('panelExpTitle').textContent = info.title;
+            document.getElementById('panelExpTemp').textContent = info.temp;
+            document.getElementById('panelExpFan').textContent = info.fan;
+            document.getElementById('panelExpDesc').textContent = info.desc;
+            document.getElementById('panelExpIcon').innerHTML = `<i data-lucide="${info.icon}" class="w-5 h-5 text-copperDark"></i>`;
+            lucide.createIcons();
+        }
+
+        function renderModes() {
+            const container = document.getElementById('modesList');
+            container.innerHTML = modesData.map((m, idx) => {
+                const bars = Array.from({ length: 3 }, (_, i) =>
+                    `<span class="w-3 h-1.5 rounded-full ${i < m.fanLevel ? 'bg-copper' : 'bg-borderSubtle'}"></span>`
+                ).join('');
+                return `
+                <div class="bg-white border border-borderSubtle rounded-2xl shadow-card overflow-hidden">
+                    <button onclick="toggleModeCard(${idx})" class="w-full p-4 flex items-center justify-between text-left gap-3">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-cream border border-borderSubtle flex items-center justify-center shrink-0">
+                                <i data-lucide="${m.icon}" class="w-5 h-5 text-copperDark"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-bold text-sm sm:text-base text-ink">${m.name}</h3>
+                                    <span class="px-2 py-0.5 rounded-full bg-copperLight text-copperDark text-[10px] font-bold">${m.temp}</span>
+                                </div>
+                                <p class="text-xs text-muted mt-0.5">${m.summary}</p>
+                            </div>
+                        </div>
+                        <i id="modeChevron-${idx}" data-lucide="chevron-down" class="w-4 h-4 text-muted transition-transform shrink-0"></i>
+                    </button>
+                    <div id="modeDetail-${idx}" class="hidden px-4 pb-4 pt-2 border-t border-borderSubtle/60 bg-cream/60">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-muted">Ventilation : <strong class="text-ink">${m.fan}</strong></span>
+                            <div class="flex gap-1">${bars}</div>
+                        </div>
+                        <p class="text-xs text-ink/85 leading-relaxed">${m.details}</p>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function toggleModeCard(idx) {
+            const detail = document.getElementById(`modeDetail-${idx}`);
+            const chevron = document.getElementById(`modeChevron-${idx}`);
+            const isHidden = detail.classList.contains('hidden');
+            detail.classList.toggle('hidden', !isHidden);
+            chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        function setZonePreview(mode) {
+            const btnDouble = document.getElementById('btnModeDouble');
+            const btnMega = document.getElementById('btnModeMega');
+            const divider = document.getElementById('drawerDivider');
+            const z2 = document.getElementById('drawerZ2');
+            const z1 = document.getElementById('drawerZ1');
+            const detailsDouble = document.getElementById('zoneDetailsDouble');
+            const detailsMega = document.getElementById('zoneDetailsMega');
+
+            if (mode === 'double') {
+                btnDouble.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-ink shadow-sm border border-borderSubtle';
+                btnMega.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-muted hover:text-ink';
+                divider.classList.remove('hidden');
+                z2.classList.remove('hidden');
+                z1.innerHTML = `<i data-lucide="drumstick" class="w-6 h-6 text-copperDark mb-1"></i><span class="text-xs font-bold text-ink">Zone 1 (5,2 L)</span><span class="text-[11px] text-muted">Saumon ou poulet</span>`;
+                detailsDouble.classList.remove('hidden');
+                detailsMega.classList.add('hidden');
+                document.getElementById('previewZ1Temp').textContent = '190°C • 20m';
+                document.getElementById('previewZ2Label').textContent = 'Zone 2';
+                document.getElementById('previewZ2Temp').textContent = '200°C • 15m';
+            } else {
+                btnMega.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-ink shadow-sm border border-borderSubtle';
+                btnDouble.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-muted hover:text-ink';
+                divider.classList.add('hidden');
+                z2.classList.add('hidden');
+                z1.innerHTML = `<i data-lucide="flame" class="w-7 h-7 text-copperDark mb-1"></i><span class="text-sm font-bold text-ink">MegaZone (10,4 L)</span><span class="text-xs text-muted">Poulet entier, gratin, gigot</span>`;
+                detailsMega.classList.remove('hidden');
+                detailsDouble.classList.add('hidden');
+                document.getElementById('previewZ1Temp').textContent = '190°C • 55m';
+                document.getElementById('previewZ2Label').textContent = 'MegaZone';
+                document.getElementById('previewZ2Temp').textContent = 'Unifiée';
+            }
+            lucide.createIcons();
+        }
+
+        /* =========================================================
+           CONVERTISSEUR FOUR -> AIR FRYER
+        ========================================================= */
+        function updateConverter() {
+            const ovenTemp = parseInt(document.getElementById('ovenTemp').value, 10);
+            const ovenTime = parseInt(document.getElementById('ovenTime').value, 10);
+            document.getElementById('ovenTempDisplay').textContent = ovenTemp;
+            document.getElementById('ovenTimeDisplay').textContent = ovenTime;
+
+            const afTemp = Math.max(80, ovenTemp - 20);
+            const minTime = Math.max(1, Math.round(ovenTime * 0.75));
+            const maxTime = Math.max(minTime, Math.round(ovenTime * 0.80));
+
+            document.getElementById('afTempResult').textContent = `${afTemp}°C`;
+            document.getElementById('afTimeResult').textContent = `${minTime} min`;
+            document.getElementById('afTimeRange').textContent = `entre ${minTime} et ${maxTime} min`;
+            document.getElementById('afModeSuggest').textContent = afTemp <= 165 ? 'Bake (Cuire)' : afTemp >= 210 ? 'Max Crisp / Air Fry' : 'Air Fry ou Roast';
+        }
+
+        /* =========================================================
+           MINUTEUR SYNC & RAPPEL MI-CUISSON
+        ========================================================= */
+        let z1InputMin = 20;
+        let z2InputMin = 15;
+        let z1Sec = 1200;
+        let z2Sec = 900;
+        let timerInterval = null;
+        let isRunning = false;
+        let soundEnabled = true;
+        let shakeNotifiedZ1 = false;
+        let shakeNotifiedZ2 = false;
+
+        function sendToTimer(z1, z2, label) {
+            z1InputMin = Math.max(1, z1);
+            z2InputMin = Math.max(0, z2);
+            document.getElementById('inputZ1').textContent = z1InputMin;
+            document.getElementById('inputZ2').textContent = z2InputMin;
+            document.getElementById('timerContextLabel').textContent = `Pré-rempli pour : ${label}`;
+            resetTimer();
+            switchTab('tools');
+            showToast(`Minuteur réglé pour ${label}`);
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('soundToggleBtn');
+            const label = document.getElementById('soundLabel');
+            document.getElementById('soundIcon').setAttribute('data-lucide', soundEnabled ? 'volume-2' : 'volume-x');
+            label.textContent = soundEnabled ? 'Alerte sonore : Activée' : 'Alerte sonore : Coupée';
+            btn.className = soundEnabled
+                ? 'w-full py-2.5 px-4 rounded-2xl bg-copperLight border border-copper/25 text-copperDark font-bold text-xs hover:bg-copperLight/80 active:scale-[0.99] transition flex items-center justify-center gap-2'
+                : 'w-full py-2.5 px-4 rounded-2xl bg-surface border border-borderSubtle text-muted font-bold text-xs hover:bg-gray-100 active:scale-[0.99] transition flex items-center justify-center gap-2';
+            lucide.createIcons();
+            showToast(soundEnabled ? 'Alerte sonore activée' : 'Alerte sonore coupée');
+        }
+
+        function playBeep(freq = 620) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(0.12, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.45);
+            } catch (e) {}
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function adjustTimerInput(zone, delta) {
+            if (isRunning) return;
+            if (zone === 1) {
+                z1InputMin = Math.max(1, Math.min(90, z1InputMin + delta));
+                document.getElementById('inputZ1').textContent = z1InputMin;
+            } else {
+                z2InputMin = Math.max(0, Math.min(90, z2InputMin + delta));
+                document.getElementById('inputZ2').textContent = z2InputMin;
+            }
+            document.getElementById('timerContextLabel').textContent = 'Réglage personnalisé.';
+            resetTimer();
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isRunning = false;
+            shakeNotifiedZ1 = false;
+            shakeNotifiedZ2 = false;
+            z1Sec = z1InputMin * 60;
+            z2Sec = z2InputMin * 60;
+            document.getElementById('clockZ1').textContent = formatTime(z1Sec);
+            document.getElementById('clockZ2').textContent = formatTime(z2Sec);
+            document.getElementById('shakeBanner').classList.add('hidden');
+            document.getElementById('btnStartTimer').innerHTML = `<i data-lucide="play" class="w-4 h-4"></i> Démarrer le minuteur SYNC`;
+            setZoneStatus(1, 'Prête', false);
+            setZoneStatus(2, z2InputMin === 0 ? 'Inactive' : 'Prête', false);
+
+            const banner = document.getElementById('syncBanner');
+            if (z2InputMin === 0) {
+                banner.textContent = `Cuisson simple sur la Zone 1 (${z1InputMin} min).`;
+            } else if (z1InputMin === z2InputMin) {
+                banner.textContent = 'Les deux zones ont la même durée : démarrez-les ensemble.';
+            } else if (z1InputMin > z2InputMin) {
+                banner.textContent = `La Zone 1 démarre immédiatement. La Zone 2 démarrera après ${z1InputMin - z2InputMin} min d'attente.`;
+            } else {
+                banner.textContent = `La Zone 2 démarre immédiatement. La Zone 1 démarrera après ${z2InputMin - z1InputMin} min d'attente.`;
+            }
+            lucide.createIcons();
+        }
+
+        function toggleTimer() {
+            if (isRunning) {
+                clearInterval(timerInterval);
+                isRunning = false;
+                document.getElementById('btnStartTimer').innerHTML = `<i data-lucide="play" class="w-4 h-4"></i> Reprendre`;
+                lucide.createIcons();
+                return;
+            }
+            isRunning = true;
+            document.getElementById('btnStartTimer').innerHTML = `<i data-lucide="pause" class="w-4 h-4"></i> Pause`;
+            lucide.createIcons();
+
+            timerInterval = setInterval(() => {
+                const prevZ1 = z1Sec;
+                const prevZ2 = z2Sec;
+
+                if (z1Sec === 0 && z2Sec === 0) {
+                    clearInterval(timerInterval);
+                    isRunning = false;
+                    document.getElementById('syncBanner').textContent = 'Cuisson terminée ! Bon appétit.';
+                    playBeep(780);
+                    showToast('Cuisson terminée !');
+                    document.getElementById('btnStartTimer').innerHTML = `<i data-lucide="check" class="w-4 h-4"></i> Terminé`;
+                    lucide.createIcons();
+                    return;
+                }
+
+                if (z1Sec > z2Sec) {
+                    z1Sec--;
+                    setZoneStatus(1, 'En cours', true);
+                    if (z2InputMin > 0) setZoneStatus(2, 'HOLD (attente)', false);
+                } else if (z2Sec > z1Sec) {
+                    z2Sec--;
+                    setZoneStatus(2, 'En cours', true);
+                    setZoneStatus(1, 'HOLD (attente)', false);
+                } else {
+                    if (prevZ1 !== prevZ2 && z2InputMin > 0) {
+                        playBeep(660);
+                        showToast('Lancez la deuxième zone maintenant !');
+                    }
+                    z1Sec = Math.max(0, z1Sec - 1);
+                    z2Sec = Math.max(0, z2Sec - 1);
+                    setZoneStatus(1, 'En cours', true);
+                    if (z2InputMin > 0) setZoneStatus(2, 'En cours', true);
+                }
+
+                // Rappel visuel "Secouer / Retourner" à mi-cuisson
+                if (!shakeNotifiedZ1 && z1InputMin >= 6 && z1Sec === Math.floor((z1InputMin * 60) / 2)) {
+                    shakeNotifiedZ1 = true;
+                    document.getElementById('shakeBannerText').textContent = 'Mi-cuisson Zone 1 : pensez à secouer ou retourner !';
+                    document.getElementById('shakeBanner').classList.remove('hidden');
+                    playBeep(520);
+                }
+                if (!shakeNotifiedZ2 && z2InputMin >= 6 && z2Sec === Math.floor((z2InputMin * 60) / 2)) {
+                    shakeNotifiedZ2 = true;
+                    document.getElementById('shakeBannerText').textContent = 'Mi-cuisson Zone 2 : pensez à secouer ou retourner !';
+                    document.getElementById('shakeBanner').classList.remove('hidden');
+                    playBeep(520);
+                }
+
+                document.getElementById('clockZ1').textContent = formatTime(z1Sec);
+                document.getElementById('clockZ2').textContent = formatTime(z2Sec);
+            }, 1000);
+        }
+
+        function setZoneStatus(zone, text, active) {
+            const el = document.getElementById(`statusZ${zone}`);
+            el.textContent = text;
+            el.className = active
+                ? 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-copperLight text-copperDark'
+                : 'text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white text-muted border border-borderSubtle';
+        }
+    </script>
+</body>
+</html>
