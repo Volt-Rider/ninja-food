@@ -59,6 +59,9 @@
             to { opacity: 1; transform: translateY(0); }
         }
     </style>
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#0F0F10">
+    <link rel="apple-touch-icon" href="./icon-192.png">
 </head>
 <body class="min-h-screen flex flex-col bg-cream text-ink font-sans antialiased">
 
@@ -1674,6 +1677,13 @@
             el.className = active
                 ? 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-copperLight text-copperDark'
                 : 'text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white text-muted border border-borderSubtle';
+        }
+    </script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./sw.js").catch(() => {});
+            });
         }
     </script>
 </body>
